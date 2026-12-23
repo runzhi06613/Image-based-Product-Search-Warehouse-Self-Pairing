@@ -1,0 +1,160 @@
+{
+  "reviewed": "demo",
+  "signals": {
+    "shared": {
+      "label": "共享餐桌",
+      "weight": 8,
+      "terms": [
+        "合餐",
+        "共享",
+        "分享",
+        "中餐",
+        "family style"
+      ]
+    },
+    "dimsum": {
+      "label": "点心餐桌",
+      "weight": 8,
+      "terms": [
+        "点心",
+        "小笼",
+        "饺子",
+        "蒸菜",
+        "dim sum"
+      ]
+    },
+    "western": {
+      "label": "西餐",
+      "weight": 8,
+      "terms": [
+        "西餐",
+        "牛排",
+        "意面",
+        "bistro",
+        "steak"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "sharing-table",
+      "name": "共享餐桌（示例）",
+      "region": "通用",
+      "place": "虚构业态",
+      "scene": "现代中餐共享用餐",
+      "observation": "以自然低饱和色为主，共享菜集中，搭配独立个人碗碟。",
+      "selection": "大分享盘承接共享主菜，小碗用于个人取用，小味碟隔开蘸料。结合菜品大小选择浅口与深口。",
+      "palette": [
+        "绿",
+        "米白",
+        "棕",
+        "黑"
+      ],
+      "shapes": {
+        "share": [
+          "长方形",
+          "圆形"
+        ],
+        "plate": [
+          "圆形"
+        ],
+        "sauce": [
+          "圆形",
+          "正方形"
+        ]
+      },
+      "signals": [
+        "shared"
+      ],
+      "matches": {
+        "共享": 7,
+        "中餐": 5,
+        "家常菜": 4
+      },
+      "source": {
+        "label": "原创示例（虚构）",
+        "url": "",
+        "evidence": "用于演示检索和搭配规则"
+      }
+    },
+    {
+      "id": "dim-sum-table",
+      "name": "点心餐桌（示例）",
+      "region": "通用",
+      "place": "虚构业态",
+      "scene": "蒸点与小份菜品",
+      "observation": "主餐盘与小碟轮廓简洁，配独立味碟和茶杯。",
+      "selection": "依菜单区分蒸点、冷菜、蘸料和个人碗，统一主色，选用不同器型表达功能。",
+      "palette": [
+        "米白",
+        "白",
+        "灰",
+        "黑"
+      ],
+      "shapes": {
+        "plate": [
+          "圆形"
+        ],
+        "share": [
+          "圆形",
+          "椭圆形"
+        ],
+        "sauce": [
+          "圆形"
+        ]
+      },
+      "signals": [
+        "dimsum"
+      ],
+      "matches": {
+        "小笼": 8,
+        "点心": 7,
+        "饺子": 6
+      },
+      "source": {
+        "label": "原创示例（虚构）",
+        "url": "",
+        "evidence": "用于演示检索和搭配规则"
+      }
+    },
+    {
+      "id": "western-bistro",
+      "name": "现代西餐（示例）",
+      "region": "通用",
+      "place": "虚构业态",
+      "scene": "西餐分道出菜",
+      "observation": "中性色主盘配克制的纹理，以菜品颜色突出摆盘。",
+      "selection": "主菜盘留摆盘空间，汤羹使用适合容量的深碗，前菜及甜点配小碟。",
+      "palette": [
+        "黑",
+        "灰",
+        "米白",
+        "蓝"
+      ],
+      "shapes": {
+        "plate": [
+          "圆形"
+        ],
+        "side": [
+          "圆形"
+        ],
+        "soup": [
+          "圆形"
+        ]
+      },
+      "signals": [
+        "western"
+      ],
+      "matches": {
+        "西餐": 8,
+        "牛排": 7,
+        "意面": 6
+      },
+      "source": {
+        "label": "原创示例（虚构）",
+        "url": "",
+        "evidence": "用于演示检索和搭配规则"
+      }
+    }
+  ]
+}

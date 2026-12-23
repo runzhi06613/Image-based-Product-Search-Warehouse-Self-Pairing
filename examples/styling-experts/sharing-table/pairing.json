@@ -1,0 +1,20 @@
+{
+  "id": "sharing-table",
+  "name": "共享餐桌",
+  "roles": [
+    "cup",
+    "bowl",
+    "share",
+    "plate",
+    "sauce",
+    "spoon",
+    "sticks"
+  ],
+  "palette": [
+    "绿",
+    "米白",
+    "棕",
+    "黑"
+  ],
+  "decision": "用共享主菜器皿与个人碗碟形成分餐关系。"
+}

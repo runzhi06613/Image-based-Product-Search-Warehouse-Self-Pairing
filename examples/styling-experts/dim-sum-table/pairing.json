@@ -1,0 +1,20 @@
+{
+  "id": "dim-sum-table",
+  "name": "点心餐桌",
+  "roles": [
+    "cup",
+    "bowl",
+    "share",
+    "plate",
+    "sauce",
+    "spoon",
+    "sticks"
+  ],
+  "palette": [
+    "白",
+    "灰",
+    "米白",
+    "黑"
+  ],
+  "decision": "按点心与蘸料使用方式组织规格和层次。"
+}

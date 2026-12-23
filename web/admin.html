@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202642">
+  <title>仓库产品 · 多乐羊工作台</title>
+  <link rel="stylesheet" href="/shared.css?v=__WORKSPACE_VERSION__">
+  <link rel="stylesheet" href="/admin.css?v=__WORKSPACE_VERSION__">
+  <script type="module" src="/admin.js?v=__WORKSPACE_VERSION__"></script>
+  <meta name="workspace-version" content="__WORKSPACE_VERSION__">
+  <script type="module" src="/workspace.js?v=__WORKSPACE_VERSION__"></script>
+</head>
+<body class="workspace-theme">
+  <div class="workspace-wallpaper" aria-hidden="true"></div>
+  <header class="workbar">
+    <div class="wrap workbar-inner glass-surface">
+      <a class="brand" href="/" data-workspace-link><span class="brand-mark" aria-hidden="true"><i></i></span>多乐羊工作台</a>
+      <nav class="work-nav" aria-label="工作台导航" data-workspace-nav>
+        <a class="control" href="/">搭配方案</a>
+        <a class="control" href="/similar">同款查询</a>
+        <a class="control" href="/warehouse" aria-current="page">仓库产品</a>
+      </nav>
+      <span class="internal-status"><i aria-hidden="true"></i><span data-time-greeting></span></span>
+    </div>
+  </header>
+  <p class="workspace-navigation-status" role="status" hidden></p>
+  <div data-workspace-view="/warehouse" class="admin-workspace">
+  <aside class="admin-sidebar glass-surface glass-controls">
+    <nav class="manage-nav" aria-label="管理功能">
+      <button class="control" type="button" data-tab="products" aria-current="page"><span aria-hidden="true">▤</span>商品与库存</button>
+      <button class="control" type="button" data-tab="review"><span aria-hidden="true">◇</span>资料待核对<span id="nav-review" class="nav-count numeric"></span></button>
+    </nav>
+    <a class="shop-link control" href="/?assistant=rules">助手规则 <span aria-hidden="true">↗</span></a>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-content">
+      <header class="admin-heading workspace-heading"><h1 id="page-heading">商品与库存</h1><p class="muted" id="page-description">核对图册款式、展示状态和各规格库存。</p></header>
+      <div class="stats" id="stats" aria-label="库存目录概览"></div>
+      <section class="table-panel" aria-labelledby="panel-heading">
+        <div class="admin-filter-panel glass-surface glass-controls">
+          <div class="panel-header"><div><h2 id="panel-heading">图册商品</h2><p id="admin-result-count" class="small muted" role="status"></p></div>
+            <div class="admin-controls" id="admin-controls"></div></div>
+          <div class="tag-controls" id="tag-controls"></div>
+          <section id="review-scope" class="review-scope" aria-label="按待核资料筛选" hidden></section>
+        </div>
+        <div class="table-scroll" id="table-area" aria-busy="true"><div class="empty">正在加载目录…</div></div>
+        <nav class="pagination" id="admin-pager" aria-label="管理列表分页"></nav>
+      </section>
+    </div>
+  </main>
+  <dialog class="dialog admin-dialog" id="manage-dialog" aria-labelledby="manage-heading">
+    <header class="dialog-header"><div><h2 id="manage-heading">款式管理</h2><p id="manage-subheading" role="status"></p></div><button type="button" class="close" data-close aria-label="关闭">×</button></header>
+    <div class="dialog-body" id="manage-body"></div>
+  </dialog>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

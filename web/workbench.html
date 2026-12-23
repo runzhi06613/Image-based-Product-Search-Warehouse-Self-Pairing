@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202642">
+  <title>多乐羊工作台</title>
+  <link rel="stylesheet" href="/shared.css?v=__WORKSPACE_VERSION__">
+  <link rel="stylesheet" href="/workbench.css?v=__WORKSPACE_VERSION__">
+  <script type="module" src="/workbench.js?v=__WORKSPACE_VERSION__"></script>
+  <meta name="workspace-version" content="__WORKSPACE_VERSION__">
+  <script type="module" src="/workspace.js?v=__WORKSPACE_VERSION__"></script>
+</head>
+<body class="workspace-theme">
+  <div class="workspace-wallpaper" aria-hidden="true"></div>
+  <header class="workbar">
+    <div class="wrap workbar-inner glass-surface">
+      <a class="brand" href="/" data-workspace-link><span class="brand-mark" aria-hidden="true"><i></i></span>多乐羊工作台</a>
+      <nav class="work-nav" aria-label="工作台导航" data-workspace-nav>
+        <a class="control" href="/" aria-current="page">搭配方案</a>
+        <a class="control" href="/similar">同款查询</a>
+        <a class="control" href="/warehouse">仓库产品</a>
+      </nav>
+      <span class="internal-status"><i aria-hidden="true"></i><span data-time-greeting></span></span>
+    </div>
+  </header>
+  <p class="workspace-navigation-status" role="status" hidden></p>
+  <div data-workspace-view="/">
+  <main class="wrap work-main">
+    <header class="work-heading workspace-heading glass-controls">
+      <div><h1>餐具搭配方案</h1><p>按用餐场景和餐厅案例，从仓库挑出可用的搭配。</p></div>
+      <div class="work-heading-actions"><button type="button" class="button" id="assistant-rules" hidden>助手规则</button>
+        <button type="button" class="button" id="saved-looks">已保存方案</button></div>
+    </header>
+    <form class="work-panel demand-panel glass-surface glass-controls" id="demand-form">
+      <div class="demand-head">
+        <label for="requirements" id="requirement-label">你的搭配需求</label>
+        <button type="button" class="button compact" id="archive-chat" hidden>归档并清空</button>
+      </div>
+      <ol id="chat-history" class="chat-history" aria-label="本次搭配对话" aria-live="polite" hidden></ol>
+      <textarea id="requirements" name="requirements" class="field" rows="3" maxlength="600"
+        placeholder="可问「已选主餐盘的产品编号是多少」，也可以输入配色、菜品和配套要求。"></textarea>
+      <div class="demand-photo" id="demand-photo" hidden>
+        <input id="reference-photo" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" multiple hidden>
+        <div class="photo-actions"><button type="button" class="button compact tinted" id="pick-reference-photo" aria-describedby="reference-photo-hint">
+          <span aria-hidden="true">＋</span>添加参考图或菜单 PDF</button>
+          <span class="muted small" id="reference-photo-hint">店铺、摆盘、餐具或菜单 · 每份 10 MB 以内</span>
+          <span class="reference-photo-count small" id="reference-photo-count"></span></div>
+        <p class="muted small" id="reference-job-status" role="status" hidden></p>
+        <ul class="reference-photos" id="reference-photos" aria-label="已选参考资料" hidden></ul>
+        <p class="inline-error" id="reference-photo-error" role="alert" hidden></p>
+      </div>
+      <div id="consultant-controls" class="consultant-controls" hidden>
+        <label class="setting">搭配方式<select class="field" id="pairing-mode">
+          <option value="photo">看图配套 · 主方案和备选</option><option value="legacy">按需求配三套</option>
+        </select></label>
+      </div>
+      <div class="demand-settings">
+        <label class="setting" id="warehouse-setting" hidden>仓库<select class="field" id="warehouse"><option value="">全部仓库</option></select></label>
+        <label class="setting">材质分类<select class="field" id="material-group"><option value="">全部材质</option></select></label>
+        <label class="setting">选品范围<select class="field" id="range-mode"><option value="all">跨系列选款</option><option value="single">单一系列</option></select></label>
+        <label class="setting" id="series-setting" hidden>指定系列<select class="field" id="series" disabled></select></label>
+        <div class="reference-setting">
+          <label class="setting">餐厅参考<select class="field" id="restaurant-reference"></select></label>
+          <button type="button" class="button compact" id="view-references">查看案例分析</button>
+        </div>
+      </div>
+      <div class="demand-actions"><p id="demand-status" class="muted small" role="status">可以写配色、菜品、餐具种类和尺寸。</p>
+        <div class="demand-buttons"><button type="submit" class="button primary" id="recommend" disabled>开始配套 <span aria-hidden="true">→</span></button>
+          <button type="submit" class="button compact" id="lookup-product" hidden>查商品资料</button></div></div>
+      <p class="inline-error" id="demand-error" role="alert" hidden></p>
+    </form>
+    <section id="choices" class="options-section" aria-labelledby="choices-heading" hidden>
+      <div class="section-head glass-controls"><div><h2 id="choices-heading">可选搭配</h2><p id="choices-summary" class="muted small"></p><p id="choices-references" class="muted small"></p></div>
+        <p id="selection-status" class="muted small" aria-live="polite">请先选一套</p></div>
+      <section class="work-panel decision-panel glass-surface" id="selection-decision" hidden aria-labelledby="decision-heading">
+        <h3 id="decision-heading">本轮选款依据</h3><dl id="decision-list"></dl>
+      </section>
+      <section class="work-panel photo-breakdown glass-surface" id="photo-breakdown" hidden aria-labelledby="photo-breakdown-title">
+        <h3 id="photo-breakdown-title">参考图分析</h3><ul id="photo-breakdown-list"></ul>
+      </section>
+      <details class="work-panel case-comparison glass-surface glass-controls" id="image-matches" hidden>
+        <summary class="control" id="image-match-summary">参考图选款依据</summary>
+        <div class="image-match-list" id="image-match-list"></div>
+      </details>
+      <div id="consultant-empty" class="work-panel" hidden></div>
+      <div id="choices-list" class="choices-list"></div>
+      <section id="plan-sourcing" class="sourcing-panel glass-surface" hidden aria-labelledby="plan-sourcing-title">
+        <h3 id="plan-sourcing-title">1688 补采建议</h3><div id="plan-sourcing-list"></div>
+      </section>
+      <ul id="choices-notes" class="choices-notes small muted" hidden></ul>
+      <details class="work-panel case-comparison glass-surface glass-controls" id="case-comparison" hidden>
+        <summary class="control" id="comparison-summary">本轮参考比对</summary>
+        <div id="comparison-cases" class="comparison-cases"></div>
+      </details>
+    </section>
+    <div id="work-content" class="work-content">
+        <section class="work-panel composition glass-surface" id="composition" aria-labelledby="board-heading" hidden>
+          <div class="composition-head glass-controls"><div><div class="board-label"><span class="tag">已选方案</span><span class="muted small" id="board-count"></span></div>
+            <h2 id="board-heading" tabindex="-1"></h2><p id="board-description" class="muted"></p><p id="board-reference" class="board-reference" hidden></p></div>
+            <div class="board-actions"><button class="button" type="button" id="save-look" disabled>另存方案</button>
+              <button class="button with-progress" type="button" id="export-pieces" disabled hidden>导出餐具 Excel</button>
+              <button type="button" class="button primary" id="generate" disabled><span class="spark" aria-hidden="true">✧</span><span id="generate-label">生成 AI 展开图</span></button></div></div>
+          <div class="board-switch glass-controls" id="board-switch" role="group" aria-label="切换搭配方案" hidden></div>
+          <div class="stage-wrap"><div class="board-stage" id="board-stage" aria-live="polite"></div>
+            <div class="board-caption"><span id="stage-status" role="status"></span><button type="button" class="text-button" id="open-art" hidden>查看并下载 <span aria-hidden="true">→</span></button></div></div>
+        </section>
+        <section class="pieces" aria-labelledby="pieces-heading">
+          <div class="pieces-heading glass-controls"><div><h2 id="pieces-heading">方案用到的仓库款式</h2><p id="pieces-status" class="muted small" aria-live="polite"></p></div>
+            <div class="piece-actions"><button type="button" class="button" id="add-piece" disabled><span aria-hidden="true">＋</span>添加餐具</button>
+              <button type="button" class="button tinted with-progress" id="refilter" disabled>重新筛选</button></div></div>
+          <p class="inline-error" id="refilter-error" role="alert" hidden></p>
+          <div id="removed-pieces" class="removed-pieces" hidden></div>
+          <div id="pieces-grid" class="pieces-grid"></div>
+        </section>
+    </div>
+  </main>
+  <dialog class="dialog" id="download-dialog" aria-labelledby="download-heading">
+    <header class="dialog-header"><div><h2 id="download-heading">AI 白底展开图</h2><p id="download-subheading"></p></div><button type="button" data-close class="close" aria-label="关闭">×</button></header>
+    <div class="dialog-body" id="download-body"></div>
+  </dialog>
+  <dialog class="dialog work-dialog" id="work-dialog" aria-labelledby="work-dialog-heading">
+    <header class="dialog-header"><div><h2 id="work-dialog-heading"></h2><p id="work-dialog-subheading" role="status"></p></div><button type="button" data-close class="close" aria-label="关闭">×</button></header>
+    <div class="dialog-body" id="work-dialog-body"></div>
+  </dialog>
+  <dialog class="dialog reference-dialog" id="reference-dialog" aria-labelledby="reference-heading">
+    <header class="dialog-header"><div><h2 id="reference-heading">餐厅餐具搭配案例</h2><p>示例业态与可自定义的餐桌搭配方法。</p></div><button type="button" data-close class="close" aria-label="关闭案例分析">×</button></header>
+    <div class="dialog-body"><div class="reference-download">
+      <label class="sr-only" for="case-search">搜索餐厅案例</label><input id="case-search" class="field" type="search" placeholder="搜餐厅、城市或用餐场景" maxlength="80">
+      <a class="button" href="/restaurant-references.xlsx" download>下载 Excel 分析表</a></div><div id="reference-cases" class="reference-table-wrap"></div></div>
+  </dialog>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

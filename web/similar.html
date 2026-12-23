@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202642">
+  <title>同款查询 · 多乐羊工作台</title>
+  <link rel="stylesheet" href="/shared.css?v=__WORKSPACE_VERSION__">
+  <link rel="stylesheet" href="/workbench.css?v=__WORKSPACE_VERSION__">
+  <link rel="stylesheet" href="/similar.css?v=__WORKSPACE_VERSION__">
+  <script type="module" src="/similar.js?v=__WORKSPACE_VERSION__"></script>
+  <meta name="workspace-version" content="__WORKSPACE_VERSION__">
+  <script type="module" src="/workspace.js?v=__WORKSPACE_VERSION__"></script>
+</head>
+<body class="workspace-theme">
+  <div class="workspace-wallpaper" aria-hidden="true"></div>
+  <header class="workbar">
+    <div class="wrap workbar-inner glass-surface">
+      <a class="brand" href="/" data-workspace-link><span class="brand-mark" aria-hidden="true"><i></i></span>多乐羊工作台</a>
+      <nav class="work-nav" aria-label="工作台导航" data-workspace-nav>
+        <a class="control" href="/">搭配方案</a>
+        <a class="control" href="/similar" aria-current="page">同款查询</a>
+        <a class="control" href="/warehouse">仓库产品</a>
+      </nav>
+      <span class="internal-status"><i aria-hidden="true"></i><span data-time-greeting></span></span>
+    </div>
+  </header>
+  <p class="workspace-navigation-status" role="status" hidden></p>
+  <div data-workspace-view="/similar">
+  <main class="wrap work-main similar-main">
+    <header class="work-heading workspace-heading glass-controls">
+      <div><h1>同款查询</h1><p>一次上传最多 6 张照片，逐件查询仓库和 1688 的同款或近似款。</p></div>
+      <div class="similar-heading-actions">
+        <button type="button" class="button" id="similar-new" hidden>新查询</button>
+        <button type="button" class="button" id="similar-history-open">过往记录</button>
+      </div>
+    </header>
+
+    <form class="work-panel similar-form glass-surface glass-controls" id="similar-form" aria-label="按图片查询餐具款式">
+      <div id="similar-dropzone" class="similar-source">
+        <input id="similar-file" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+        <div class="similar-upload" id="similar-upload">
+          <span class="similar-icon" aria-hidden="true"><span class="icon-search"></span></span>
+          <div><strong>拖入或粘贴照片</strong><p id="similar-file-note" class="muted small">最多 6 张 · JPG、PNG、WebP · 每张 10 MB 以内</p></div>
+          <button type="button" class="button" id="similar-pick" aria-describedby="similar-file-note" disabled>选择图片</button>
+        </div>
+        <div class="similar-preview" id="similar-preview" hidden>
+          <div class="similar-preview-stage">
+            <div class="similar-image-frame" id="similar-image-frame">
+              <img id="similar-reference" alt="待查询的餐具照片" draggable="false">
+              <span id="similar-box" class="similar-box" aria-hidden="true" hidden></span>
+              <div id="similar-markers" class="similar-markers" aria-label="已定位餐具" hidden></div>
+            </div>
+          </div>
+          <div class="similar-image-actions">
+            <span id="similar-filename" class="small muted similar-file-label"></span>
+            <button type="button" class="button compact" id="similar-remove">移除照片</button>
+            <button type="button" class="button compact" id="similar-crop" aria-pressed="false">框选餐具</button>
+            <button type="button" class="text-button" id="similar-reset" hidden>恢复整图识别</button>
+            <button type="button" class="button compact" id="similar-retry" hidden>重试这张</button>
+            <button type="button" class="button compact" id="similar-recheck" hidden>复查这张</button>
+            <button type="button" class="button compact" id="similar-focus" hidden>查看主体结果</button>
+          </div>
+          <p id="similar-region-note" class="muted small similar-crop-hint" role="status" hidden></p>
+          <p id="similar-crop-hint" class="muted small similar-crop-hint" hidden>在照片上拖出方框，选中要查询的一件餐具。</p>
+        </div>
+      </div>
+      <div class="similar-controls">
+        <div class="similar-fields">
+          <label class="form-field" for="similar-warehouse">仓库
+            <span class="similar-select"><select id="similar-warehouse" class="field"><option value="">全部仓库</option></select></span>
+          </label>
+          <label class="form-field" for="similar-material">材质分类
+            <span class="similar-select"><select id="similar-material" class="field"><option value="">全部材质</option></select></span>
+          </label>
+          <label class="form-field" for="similar-category">餐具品类
+            <span class="similar-select"><select id="similar-category" class="field"><option value="">全部品类</option></select></span>
+          </label>
+        </div>
+        <button type="submit" id="similar-submit" class="button primary" disabled><span class="icon-search" aria-hidden="true"></span>查找同款</button>
+        <p id="similar-photo-status" class="small muted" hidden></p>
+        <p id="similar-status" class="small muted" role="status" hidden></p>
+        <p id="similar-error" class="inline-error" role="alert" hidden></p>
+      </div>
+      <div class="similar-photo-picker" id="similar-photo-picker" hidden>
+        <div class="similar-photo-heading"><strong>本批照片</strong><span id="similar-photo-count" class="small muted"></span>
+          <button type="button" class="button compact" id="similar-add">添加照片</button></div>
+        <div class="similar-photo-strip" id="similar-photos" role="group" aria-label="本批照片"></div>
+      </div>
+    </form>
+
+    <section id="similar-results" class="similar-results" aria-labelledby="similar-results-heading" hidden>
+      <header class="similar-results-summary glass-surface">
+        <div class="similar-results-head">
+          <h2 id="similar-results-heading">查询结果</h2>
+          <span id="similar-count" class="small muted numeric"></span>
+        </div>
+        <p id="similar-match-note" class="muted small"></p>
+      </header>
+      <div id="similar-grid" class="similar-groups"></div>
+    </section>
+  </main>
+
+  <dialog class="dialog similar-details" id="similar-details" aria-labelledby="similar-details-title">
+    <header class="dialog-header">
+      <div><h2 id="similar-details-title"></h2><p id="similar-details-meta"></p></div>
+      <form method="dialog"><button class="close" aria-label="关闭规格">×</button></form>
+    </header>
+    <div class="dialog-body" id="similar-details-body"></div>
+  </dialog>
+  <dialog class="dialog similar-details" id="similar-refinement" aria-labelledby="similar-refinement-title">
+    <header class="dialog-header">
+      <div><h2 id="similar-refinement-title">单件重搜</h2><p id="similar-refinement-item"></p></div>
+      <form method="dialog"><button class="close" aria-label="关闭单件重搜">×</button></form>
+    </header>
+    <form class="dialog-body similar-refinement-form" id="similar-refinement-form">
+      <div class="similar-refinement-fields">
+        <label class="form-field">颜色
+          <select name="color" class="field"><option value="">按照片识别</option></select>
+        </label>
+        <label class="form-field">器型
+          <select name="shape" class="field"><option value="">按照片识别</option></select>
+        </label>
+        <label class="form-field">纹路
+          <select name="pattern" class="field"><option value="">按照片识别</option></select>
+        </label>
+      </div>
+      <p class="muted small">先展示仓库结果，1688 商品核对图片后会显示在下方。</p>
+      <p class="inline-error small" id="similar-refinement-error" role="alert" hidden></p>
+      <div class="similar-refinement-actions"><button class="button primary" type="submit">只重搜这件</button></div>
+    </form>
+  </dialog>
+  <dialog class="dialog similar-details" id="similar-history" aria-labelledby="similar-history-title">
+    <header class="dialog-header">
+      <h2 id="similar-history-title">过往记录</h2>
+      <form method="dialog"><button class="close" aria-label="关闭过往记录">×</button></form>
+    </header>
+    <div class="dialog-body">
+      <p id="similar-history-status" class="muted small" role="status" hidden></p>
+      <div id="similar-history-list" class="similar-history-list"></div>
+      <button type="button" class="button compact" id="similar-history-more" hidden>加载更多</button>
+    </div>
+  </dialog>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

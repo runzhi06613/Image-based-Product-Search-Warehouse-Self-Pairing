@@ -1,0 +1,3 @@
+-r requirements.txt
+onnxruntime>=1.17,<2
+rapidocr-onnxruntime>=1.3,<2
