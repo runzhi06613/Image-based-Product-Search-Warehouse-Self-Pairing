@@ -1,4 +1,4 @@
-# 多乐羊餐具搭配工作台
+# Image-based Product Search · Warehouse Self-Pairing
 
 一个可本地运行的餐具目录、餐厅选款和视觉搜品工作台。根据菜单、客户需求和参考照片，从自己的商品目录里查找餐具，比较器型、颜色、纹路与尺寸，安排配套，保留选择依据并导出客户版 Excel。
 
@@ -17,8 +17,8 @@
 推荐 Python 3.11 或 3.12。无需前端构建工具和独立数据库服务。
 
 ```bash
-git clone https://github.com/runzhi06613/duoleyang-tableware-workbench.git
-cd duoleyang-tableware-workbench
+git clone https://github.com/runzhi06613/Image-based-Product-Search-Warehouse-Self-Pairing.git
+cd Image-based-Product-Search-Warehouse-Self-Pairing
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
